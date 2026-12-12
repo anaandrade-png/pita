@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pita – Projeto Conceitual de Branding com IA</title>
+<style>
+  :root { --bg:#fce4ec; --wine:#8c1e5a; --pink:#e15090; }
+  * { box-sizing: border-box; }
+  body { margin:0; min-height:100vh; display:flex; flex-direction:column; align-items:center; justify-content:center;
+         gap:16px; padding:20px; background:var(--bg); font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif; color:var(--wine); }
+  h1 { margin:0; font-size:1.3rem; text-align:center; }
+  p.sub { margin:0; text-align:center; color:#555; font-size:.95rem; }
+  .player { position:relative; width:100%; max-width:380px; aspect-ratio:9/16; border-radius:24px; overflow:hidden;
+            background:#000; box-shadow:0 10px 30px rgba(140,30,90,.25); }
+  video { width:100%; height:100%; object-fit:contain; display:block; }
+  .end { position:absolute; inset:0; display:none; flex-direction:column; align-items:center; justify-content:center; gap:14px;
+         padding:24px; text-align:center; background:rgba(252,228,236,.96); }
+  .end.show { display:flex; }
+  .end h2 { margin:0; font-size:1.4rem; }
+  .btn { display:inline-block; padding:14px 26px; border-radius:999px; background:var(--pink); color:#fff; font-weight:700;
+         text-decoration:none; font-size:1.05rem; border:0; cursor:pointer; }
+  .btn:hover { background:var(--wine); }
+  .btn.ghost { background:transparent; color:var(--wine); border:2px solid var(--wine); }
+  .btn.ghost:hover { background:var(--wine); color:#fff; }
+</style>
+</head>
+<body>
+  <h1>Pita 🐉 Projeto Conceitual de Branding com IA</h1>
+  <p class="sub">Trabalho do curso Design de produtos: beleza e função (Senac)</p>
+
+  <div class="player">
+    <video id="v" src="pita.mp4" controls playsinline preload="metadata"></video>
+    <div class="end" id="end">
+      <h2>Gostou do Pita? 💗</h2>
+      <a class="btn" href="https://www.behance.net/gallery/259843743/Pita-Projeto-Conceitual-de-Branding-com-IA" target="_blank" rel="noopener">Ver projeto no Behance</a>
+      <button class="btn ghost" id="again" type="button">Assistir de novo</button>
+    </div>
+  </div>
+
+<script>
+  const v = document.getElementById('v');
+  const end = document.getElementById('end');
+  v.addEventListener('ended', () => end.classList.add('show'));
+  v.addEventListener('play', () => end.classList.remove('show'));
+  document.getElementById('again').addEventListener('click', () => { end.classList.remove('show'); v.currentTime = 0; v.play(); });
+</script>
+</body>
+</html>
